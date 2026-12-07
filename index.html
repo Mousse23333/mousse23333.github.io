@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11181c">
+  <meta name="description" content="Zihang Wang（Mousse）的个人主页。关于主动推理、边缘计算，以及智能体如何在陌生的环境中继续学习。">
+  <meta property="og:title" content="Zihang Wang · Mousse">
+  <meta property="og:description" content="环境变了，过去的经验还能带走多少？我的研究手记与公开项目。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mousse23333.github.io/">
+  <title>Zihang Wang · Mousse</title>
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/field.js"></script>
+  <script defer src="assets/project-studies.js"></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead wrap">
+    <a class="wordmark" href="#top" aria-label="Mousse，返回页首"><img width="23" height="23" src="assets/mark.png" alt="">Mousse</a>
+    <nav aria-label="主导航">
+      <a href="#projects">项目</a>
+      <a href="#notes">研究手记</a>
+      <a href="https://github.com/Mousse23333" lang="en">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="name">
+      <div class="introduction">
+        <p class="interests">主动推理 <span>／</span> 边缘计算</p>
+        <h1 id="name" lang="en">Zihang <em>Wang</em></h1>
+        <p class="lead">我想让智能体在变化中学会选择。</p>
+        <p class="intro-text">到了陌生的环境，过去的经验还能带走多少？<br class="wide-break">我在小模型和真实设备上做实验，试着把这个问题一点点弄清楚。</p>
+        <a class="read-link" href="#notes">读我的研究手记</a>
+      </div>
+      <figure class="experiment" aria-labelledby="field-title">
+        <figcaption class="plate-head">
+          <h2 id="field-title">方格渗流实验</h2>
+          <span id="field-status"></span>
+        </figcaption>
+        <div class="field-frame"><canvas id="field" role="img" aria-label="方格渗流示意图。铜色格子与顶部连通，亮色路径标出一次贯通。">铜色格子显示从上边界可达的区域。</canvas></div>
+        <div class="controls">
+          <div class="range-line">
+            <label for="density">开放比例</label>
+            <input id="density" type="range" min="35" max="75" step="0.1" value="59" aria-describedby="field-help">
+            <output id="density-value" for="density"></output>
+          </div>
+          <p id="field-help">拖动滑块，看一条路何时从顶部连到底部。</p>
+        </div>
+        <noscript><p>启用 JavaScript 即可调节格网。</p></noscript>
+      </figure>
+    </section>
+    <section class="projects wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head">
+        <h2 id="projects-title">公开项目</h2>
+        <a class="quiet-link" href="https://github.com/Mousse23333?tab=repositories">全部仓库</a>
+      </div>
+      <div class="studies">
+        <a class="study" href="https://github.com/Mousse23333/edge-video-aif-3nano">
+          <div class="study-art"><canvas data-study="edge" aria-hidden="true"></canvas></div>
+          <div class="study-copy"><p class="medium" lang="en">Edge computing</p>
+          <h3>边缘视频推理调度</h3>
+          <p>几路视频争用一块 Jetson 时，控制器该降低分辨率，还是把下一帧交给另一台设备？</p></div>
+        </a>
+        <a class="study" href="https://github.com/Mousse23333/pymdp1.0.0_test">
+          <div class="study-art"><canvas data-study="inference" aria-hidden="true"></canvas></div>
+          <div class="study-copy"><p class="medium" lang="en">Active inference</p>
+          <h3>pymdp 性能实验</h3>
+          <p>在 NVIDIA GB10 上比较 NumPy 与 JAX，拆开来看首次编译、批量大小和状态因子的耗时。</p></div>
+        </a>
+        <a class="study" href="https://github.com/Mousse23333/character-engine">
+          <div class="study-art"><canvas data-study="character" aria-hidden="true"></canvas></div>
+          <div class="study-copy"><p class="medium" lang="en">3D character design</p>
+          <h3 lang="en">Character Engine</h3>
+          <p>给角色换一副面孔，骨骼和拓扑还能沿用吗？一些关于生成式角色部件的设计草案和网格实验。</p></div>
+        </a>
+      </div>
+    </section>
+    <section class="notes wrap section" id="notes" aria-labelledby="notes-title">
+      <div class="note-label"><h2 id="notes-title">研究手记</h2></div>
+      <article>
+        <h3>什么时候值得再试一次？</h3>
+        <p>我想做一个能带着经验走进新环境的智能体。以前管用的做法，今天突然失灵了。它要怎么分辨，究竟是自己还没学会，还是该换个方向了？</p>
+        <p>这也是主动推理吸引我的地方。一次行动会改变接下来能看见什么。我想知道，一个可以自己选择下一步的智能体，会去找什么证据，又会在什么时候改变主意。</p>
+        <p>我喜欢方格渗流，是因为在路接通之前，也能看见那些只走到一半的尝试。把首页的滑块往回拉一点，再慢慢推回来，就能找到让这张格网贯通的那一步。</p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap"><span lang="en">Zihang Wang</span><a href="#top">回到页首</a></footer>
+</body>
+</html>

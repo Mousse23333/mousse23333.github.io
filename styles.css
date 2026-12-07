@@ -1,0 +1,126 @@
+@font-face {
+  font-family: Instrument Serif;
+  src: url("assets/instrument-serif-regular.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: Instrument Serif;
+  src: url("assets/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --bg: #11181c;
+  --surface: #141d22;
+  --text: #ebe8e0;
+  --muted: #b4bcc0;
+  --soft: #9da9ad;
+  --line: #364045;
+  --copper: #dbb58a;
+  --serif: "Instrument Serif", "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  scroll-behavior: smooth;
+  scroll-padding-top: 30px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); }
+.wrap { width: min(1192px, calc(100% - clamp(40px, 10.5vw, 156px))); margin-inline: auto; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, input:focus-visible { outline: 2px solid #e6c19a; outline-offset: 6px; }
+.skip { position: absolute; z-index: 3; left: 15px; top: -90px; padding: 8px 18px; background: var(--text); color: var(--bg); }
+.skip:focus { top: 10px; }
+h1, h2, h3, figure, p { margin: 0; }
+.masthead, nav, .wordmark, .plate-head, .range-line, .section-head, footer { display: flex; align-items: center; }
+.masthead { height: 82px; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.wordmark { gap: 12px; font: 31px/1 var(--serif); letter-spacing: -.025em; }
+.wordmark img { object-fit: contain; }
+nav { gap: clamp(18px, 3vw, 40px); font-size: .94rem; color: var(--muted); }
+nav a, footer a { padding-block: 9px; }
+nav a:hover, footer a:hover { color: var(--copper); }
+.hero {
+  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
+  column-gap: clamp(34px, 5.2vw, 82px); align-items: center;
+  padding-block: clamp(48px, 6vw, 91px) clamp(56px, 6vw, 90px);
+}
+.interests { color: var(--copper); font-size: .88rem; letter-spacing: .095em; }
+.interests span { padding-inline: 5px; color: #78868a; }
+h1 {
+  margin: 21px 0 23px -3px; font: 400 clamp(4.6rem, 7.65vw, 7.85rem)/.99 var(--serif);
+  letter-spacing: -.043em; white-space: nowrap;
+}
+h1 em { font-weight: 400; color: #dfc7a8; }
+.lead { font: 500 clamp(1.22rem, 1.65vw, 1.48rem)/1.7 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
+.intro-text { margin-top: 13px; max-width: 29em; color: var(--muted); line-height: 1.95; }
+.read-link, .quiet-link { display: inline-block; line-height: 1.6; border-bottom: 1px solid #897158; transition: color .16s, border-color .16s; }
+.read-link { margin-top: 25px; padding-bottom: 3px; font-size: .94rem; color: var(--copper); }
+.read-link:hover, .quiet-link:hover { color: #ffe3bf; border-color: currentColor; }
+.experiment { border: 1px solid #414a4d; background: #141c21; }
+.plate-head { min-height: 48px; padding-inline: clamp(15px, 1.6vw, 24px); justify-content: space-between; }
+.plate-head h2, .range-line label { font-size: .9rem; font-weight: 500; letter-spacing: .04em; }
+#field-status { font-size: .85rem; color: var(--copper); }
+.field-frame { margin-inline: 10px; overflow: hidden; background: #10171b; }
+#field { display: block; width: 100%; aspect-ratio: 1.75; }
+.controls { padding: 12px clamp(15px, 1.6vw, 24px) 14px; }
+.range-line { gap: 13px; }
+.range-line label { flex: none; }
+input[type=range] { flex: 1; min-width: 38px; width: 100%; margin: 0; height: 28px; appearance: none; background: transparent; cursor: pointer; }
+input[type=range]::-webkit-slider-runnable-track { height: 2px; background: #646d6e; }
+input[type=range]::-moz-range-track { height: 2px; background: #646d6e; }
+input[type=range]::-webkit-slider-thumb { width: 13px; height: 13px; margin-top: -5.5px; border: 2px solid #e6c7a4; appearance: none; border-radius: 50%; background: #ad805a; }
+input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border: 2px solid #e6c7a4; border-radius: 50%; background: #ad805a; }
+#density-value { min-width: 55px; text-align: right; color: #e9c9a5; font: 1rem/1.5 ui-monospace, monospace; }
+#field-help { margin-top: 3px; color: var(--soft); font-size: .875rem; }
+.section { border-top: 1px solid var(--line); }
+.projects { padding-block: clamp(32px, 4vw, 52px) clamp(45px, 5.5vw, 77px); }
+.section-head { justify-content: space-between; gap: 12px; margin-bottom: 23px; }
+.section h2 { font: 500 clamp(1.52rem, 2.4vw, 2.05rem)/1.35 "Songti SC", "Noto Serif CJK SC", Georgia, serif; letter-spacing: .015em; }
+.quiet-link { color: var(--muted); font-size: .9rem; border-color: #5a6060; }
+.studies { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px, 2.1vw, 30px); }
+.study { min-width: 0; display: block; }
+.study-art { background: var(--surface); border: 1px solid #354045; transition: border-color .18s; }
+.study-art canvas { display: block; width: 100%; aspect-ratio: 2.65; }
+.study-copy { margin-top: 17px; }
+.study-copy .medium { color: var(--copper); font-size: .875rem; font-family: var(--serif); font-style: italic; letter-spacing: .055em; }
+.study h3 { margin: 1px 0 7px; font-weight: 550; font-size: 1.23rem; }
+.study h3:lang(en) { letter-spacing: -.02em; }
+.study-copy > p:last-child { color: var(--muted); font-size: .99rem; line-height: 1.8; }
+.study:hover .study-art { border-color: #ae8c67; }
+.study:hover h3 { color: var(--copper); }
+.notes { display: grid; grid-template-columns: 1fr 2.1fr; gap: 30px; padding-block: clamp(42px, 6vw, 90px); }
+.notes article { max-width: 43em; }
+.notes h3 { font: 500 clamp(1.45rem, 2.35vw, 2.05rem)/1.45 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
+.notes p { margin-top: 17px; color: var(--muted); line-height: 1.95; }
+footer { justify-content: space-between; padding-block: 23px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+footer span { font: 1.4rem/1 var(--serif); }
+@media (max-width: 920px) and (min-width: 761px) {
+  .hero { column-gap: 24px; }
+  h1 { font-size: 5.1rem; }
+  .wide-break { display: none; }
+}
+@media (max-width: 760px) {
+  .wrap { width: min(570px, calc(100% - 40px)); }
+  .masthead { height: 65px; }
+  .wordmark { font-size: 28px; gap: 8px; }
+  nav { gap: 17px; font-size: .88rem; }
+  .hero { grid-template-columns: 1fr; row-gap: 32px; padding-block: 42px; }
+  h1 { font-size: clamp(4.5rem, 13.7vw, 6.4rem); margin-block: 12px 16px; }
+  .intro-text { margin-top: 9px; }
+  .wide-break { display: none; }
+  .read-link { margin-top: 15px; }
+  .studies { grid-template-columns: 1fr; gap: 29px; }
+  .study-copy { margin-top: 12px; }
+  .study-art canvas { aspect-ratio: 2.9; }
+  .notes { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 360px) {
+  .wrap { width: calc(100% - 28px); }
+  nav { gap: 12px; }
+  .wordmark { gap: 5px; }
+  h1 { font-size: 4.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
