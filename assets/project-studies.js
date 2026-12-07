@@ -92,16 +92,21 @@
   }
 
   const studies = { edge, inference, character };
+  const painted = new Set();
 
   function render(canvas) {
     const study = studies[canvas.dataset.study];
     const { width, height } = canvas.getBoundingClientRect();
     if (!study || !width || !height) return;
     const density = window.devicePixelRatio || 1;
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
+    const pixelWidth = Math.round(width * density);
+    const pixelHeight = Math.round(height * density);
+    if (painted.has(canvas) && canvas.width === pixelWidth && canvas.height === pixelHeight) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
+    painted.add(canvas);
+    canvas.width = pixelWidth;
+    canvas.height = pixelHeight;
     ctx.scale(canvas.width / width, canvas.height / height);
     ctx.fillStyle = '#0e151a';
     ctx.fillRect(0, 0, width, height);
@@ -118,8 +123,23 @@
   function mount() {
     const canvases = document.querySelectorAll('canvas[data-study]');
     const observer = new ResizeObserver(entries => entries.forEach(({ target }) => render(target)));
-    canvases.forEach(canvas => observer.observe(canvas));
-    window.addEventListener('resize', () => canvases.forEach(render));
+    const nearViewport = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) {
+          observer.observe(target);
+          nearViewport.unobserve(target);
+        }
+      }
+    }, { rootMargin: '256px' });
+    canvases.forEach(canvas => nearViewport.observe(canvas));
+    const renderPainted = () => painted.forEach(render);
+    window.addEventListener('resize', renderPainted);
+    function watchResolution() {
+      renderPainted();
+      window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+        .addEventListener('change', watchResolution, { once: true });
+    }
+    watchResolution();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, { once: true });

@@ -1,0 +1,48 @@
+{
+  "author": "Daniel",
+  "url": "https://mousse23333.github.io",
+  "languages": [
+    "en",
+    "zh"
+  ],
+  "en": {
+    "tag": "en",
+    "ogLocale": "en_US",
+    "home": "/",
+    "archive": "/notes/",
+    "skip": "Skip to content",
+    "nav": "Main navigation",
+    "homeLabel": "Daniel’s homepage",
+    "projects": "Projects",
+    "notes": "Notes",
+    "switchLabel": "阅读中文版",
+    "switchText": "中文",
+    "switchArchive": "前往中文手记目录",
+    "toTop": "Back to top",
+    "description": "Daniel’s projects and field notes on active inference, edge computing, and learning in changing environments.",
+    "archiveTitle": "Notes",
+    "archiveDescription": "Field notes by Daniel on research questions, experiments, and observations.",
+    "writeNote": "Write a note",
+    "writeTemplate": "---\ntitle: \"My note\"\nsummary: \"One sentence about this note.\"\ndate: YYYY-MM-DD\n---\n\n"
+  },
+  "zh": {
+    "tag": "zh-CN",
+    "ogLocale": "zh_CN",
+    "home": "/zh/",
+    "archive": "/zh/notes/",
+    "skip": "跳到正文",
+    "nav": "主导航",
+    "homeLabel": "Daniel 个人主页",
+    "projects": "项目",
+    "notes": "手记",
+    "switchLabel": "Read in English",
+    "switchText": "EN",
+    "switchArchive": "Go to the English notes index",
+    "toTop": "回到页首",
+    "description": "Daniel 的个人网站。记录主动推理、边缘计算实验，以及对智能体如何适应变化的思考。",
+    "archiveTitle": "手记",
+    "archiveDescription": "Daniel 的手记，记录研究问题、实验和观察。",
+    "writeNote": "写手记",
+    "writeTemplate": "---\ntitle: \"手记标题\"\nsummary: \"用一句话介绍这篇手记。\"\ndate: YYYY-MM-DD\n---\n\n"
+  }
+}

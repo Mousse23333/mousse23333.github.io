@@ -42,15 +42,15 @@ nav a:hover, footer a:hover { color: var(--copper); }
 .hero {
   display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1fr);
   column-gap: clamp(34px, 5.2vw, 82px); align-items: center;
-  padding-block: clamp(48px, 6vw, 91px) clamp(56px, 6vw, 90px);
+  padding-block: clamp(39px, 4.8vw, 72px);
 }
 .interests { color: var(--copper); font-size: .88rem; letter-spacing: .095em; }
 .interests span { padding-inline: 5px; color: #78868a; }
-h1 {
+.hero h1 {
   margin: 21px 0 23px -3px; font: 400 clamp(4.6rem, 7.65vw, 7.85rem)/.99 var(--serif);
   letter-spacing: -.043em; white-space: nowrap;
 }
-h1 em { font-weight: 400; color: #dfc7a8; }
+.hero h1 em { font-weight: 400; color: #ead9c1; }
 .lead { font: 500 clamp(1.22rem, 1.65vw, 1.48rem)/1.7 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
 .intro-text { margin-top: 13px; max-width: 29em; color: var(--muted); line-height: 1.95; }
 .read-link, .quiet-link { display: inline-block; line-height: 1.6; border-bottom: 1px solid #897158; transition: color .16s, border-color .16s; }
@@ -61,7 +61,7 @@ h1 em { font-weight: 400; color: #dfc7a8; }
 .plate-head h2, .range-line label { font-size: .9rem; font-weight: 500; letter-spacing: .04em; }
 #field-status { font-size: .85rem; color: var(--copper); }
 .field-frame { margin-inline: 10px; overflow: hidden; background: #10171b; }
-#field { display: block; width: 100%; aspect-ratio: 1.75; }
+#field { display: block; width: 100%; aspect-ratio: 1.8; }
 .controls { padding: 12px clamp(15px, 1.6vw, 24px) 14px; }
 .range-line { gap: 13px; }
 .range-line label { flex: none; }
@@ -88,15 +88,16 @@ input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border: 2px sol
 .study-copy > p:last-child { color: var(--muted); font-size: .99rem; line-height: 1.8; }
 .study:hover .study-art { border-color: #ae8c67; }
 .study:hover h3 { color: var(--copper); }
-.notes { display: grid; grid-template-columns: 1fr 2.1fr; gap: 30px; padding-block: clamp(42px, 6vw, 90px); }
-.notes article { max-width: 43em; }
+.notes { display: grid; grid-template-columns: 1fr 2.1fr; gap: 30px; padding-block: clamp(34px, 4vw, 58px); }
+.notes .note-list { min-width: 0; }
 .notes h3 { font: 500 clamp(1.45rem, 2.35vw, 2.05rem)/1.45 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
-.notes p { margin-top: 17px; color: var(--muted); line-height: 1.95; }
+.notes p { margin-top: 6px; color: var(--muted); line-height: 1.75; }
 footer { justify-content: space-between; padding-block: 23px; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
-footer span { font: 1.4rem/1 var(--serif); }
+footer .footer-name { font: 1.5rem/1 var(--serif); }
+footer div { display: flex; gap: 24px; }
 @media (max-width: 920px) and (min-width: 761px) {
   .hero { column-gap: 24px; }
-  h1 { font-size: 5.1rem; }
+  .hero h1 { font-size: 5.1rem; }
   .wide-break { display: none; }
 }
 @media (max-width: 760px) {
@@ -105,7 +106,7 @@ footer span { font: 1.4rem/1 var(--serif); }
   .wordmark { font-size: 28px; gap: 8px; }
   nav { gap: 17px; font-size: .88rem; }
   .hero { grid-template-columns: 1fr; row-gap: 32px; padding-block: 42px; }
-  h1 { font-size: clamp(4.5rem, 13.7vw, 6.4rem); margin-block: 12px 16px; }
+  .hero h1 { font-size: clamp(4.5rem, 13.7vw, 6.4rem); margin-block: 12px 16px; }
   .intro-text { margin-top: 9px; }
   .wide-break { display: none; }
   .read-link { margin-top: 15px; }
@@ -118,9 +119,66 @@ footer span { font: 1.4rem/1 var(--serif); }
   .wrap { width: calc(100% - 28px); }
   nav { gap: 12px; }
   .wordmark { gap: 5px; }
-  h1 { font-size: 4.2rem; }
+  .hero h1 { font-size: 4.2rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Shared navigation and reading layouts */
+.switch-lang { border: 1px solid #536065; border-radius: 3px; padding: 3px 9px; text-align: center; }
+.switch-lang:hover { border-color: var(--copper); }
+nav [aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+.note-label .quiet-link { margin-top: 13px; }
+.note-date, .note-meta { color: var(--soft); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.note-entry + .note-entry { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--line); }
+.note-entry h3 { margin-top: 3px; font-size: clamp(1.35rem, 2.2vw, 1.8rem); }
+.note-entry h3 a:hover, .note-back:hover, .archive-row:hover h2 { color: var(--copper); }
+:lang(en) .intro-text { max-width: 40ch; line-height: 1.7; }
+:lang(en) .section h2, :lang(en) .note-entry h3, :lang(en) .lead {
+  font-family: var(--serif); font-weight: 400; letter-spacing: 0;
+}
+:lang(en) .lead { font-size: clamp(1.6rem, 2.5vw, 2.15rem); line-height: 1.2; }
+:lang(en) .section h2 { font-size: clamp(2.1rem, 3.3vw, 2.8rem); }
+:lang(en) .note-entry h3 { font-size: clamp(1.65rem, 2.6vw, 2.05rem); }
+:lang(zh) .study-copy .medium { font-family: inherit; font-style: normal; font-size: .85rem; }
+.note-page, .archive-page { padding-block: clamp(32px, 5vw, 76px) clamp(50px, 7vw, 94px); }
+.note-page { max-width: 720px; }
+.archive-page { max-width: 900px; }
+.note-back { color: var(--muted); font-size: .94rem; text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #687478; }
+.note-head, .archive-head { margin: clamp(32px, 5vw, 60px) 0 28px; }
+.note-head h1, .archive-head h1 {
+  margin: 8px 0 16px; font: 500 clamp(2rem, 4vw, 3.15rem)/1.2 "Songti SC","Noto Serif CJK SC",Georgia,serif;
+  letter-spacing: -.025em; overflow-wrap: anywhere;
+}
+html:lang(en) .note-head h1, html:lang(en) .archive-head h1 {
+  font: 400 clamp(2.9rem, 5.8vw, 4.6rem)/1.04 var(--serif); letter-spacing: -.02em;
+}
+.note-deck { color: #c5cbcb; font-size: 1.12rem; max-width: 53ch; line-height: 1.65; }
+.note-body { border-top: 1px solid var(--line); padding-top: 20px; font-size: 1.075rem; line-height: 1.85; overflow-wrap: break-word; }
+.note-body p, .note-body ul, .note-body ol { margin: 1em 0; }
+.note-body h2, .note-body h3 { margin: 1.4em 0 .45em; line-height: 1.35; font-weight: 550; }
+.note-body img { max-width: 100%; height: auto; }
+.note-body pre { max-width: 100%; overflow: auto; padding: 15px; background: var(--surface); }
+.note-body a { color: var(--copper); text-decoration: underline; text-underline-offset: 4px; }
+.note-body blockquote { margin-inline: 0; padding-inline-start: 18px; border-inline-start: 2px solid #977b5d; }
+.archive-list { padding: 0; margin: 0; list-style: none; }
+.archive-row { display: grid; grid-template-columns: minmax(110px, .34fr) 1fr; gap: 20px; padding: 20px 0; border-top: 1px solid var(--line); }
+.archive-copy h2 { font-size: 1.35rem; font-weight: 550; }
+.archive-copy p { margin-top: 5px; color: var(--muted); }
+html:lang(en) .archive-copy h2 { font: 400 1.9rem/1.2 var(--serif); }
+@media (max-width: 760px) {
+  .hero { row-gap: 24px; padding-block: 34px; }
+  .field-frame { max-height: 250px; }
+  .note-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .note-label .quiet-link { margin: 0; }
+  .note-entry + .note-entry { margin-top: 15px; padding-top: 15px; }
+  .archive-row { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (scripting: none) {
+  .experiment .controls, .field-frame, .study-art { display: none; }
+  .experiment noscript p { padding: 0 15px 15px; color: var(--muted); }
+}
+.archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; }
+.archive-head .quiet-link { white-space: nowrap; }

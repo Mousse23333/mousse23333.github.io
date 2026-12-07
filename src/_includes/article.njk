@@ -1,0 +1,10 @@
+{% set english = lang == 'en' %}
+<article class="note-page wrap">
+  <a class="note-back" href="{% if english %}/notes/{% else %}/zh/notes/{% endif %}">{% if english %}All notes{% else %}全部手记{% endif %}</a>
+  <header class="note-head">
+    <p class="note-meta"><time datetime="{{ date | isoDate }}">{{ date | dateLabel(lang) }}</time></p>
+    <h1>{{ title | escape }}</h1>
+    <p class="note-deck">{{ summary | escape }}</p>
+  </header>
+  <div class="note-body">{{ content | safe }}</div>
+</article>

@@ -1,0 +1,70 @@
+{% set copy = home[lang] %}
+{% set notes = collections.notesZh if lang == "zh" else collections.notesEn %}
+
+<section class="hero wrap" aria-labelledby="name">
+  <div class="introduction">
+    <p class="interests">{{ copy.interests[0] }} <span aria-hidden="true">/</span> {{ copy.interests[1] }}</p>
+    <h1 id="name" lang="en"><em>{{ site.author }}</em></h1>
+    <p class="lead">{{ copy.lead }}</p>
+    <p class="intro-text">{{ copy.intro }}</p>
+    <a class="read-link" href="#notes">{{ copy.readNotes }}</a>
+  </div>
+  <figure class="experiment" aria-labelledby="field-title">
+    <figcaption class="plate-head">
+      <h2 id="field-title">{{ copy.experiment.title }}</h2>
+      <span id="field-status" data-connected="{{ copy.experiment.connected }}" data-disconnected="{{ copy.experiment.disconnected }}"></span>
+    </figcaption>
+    <div class="field-frame">
+      <canvas id="field" role="img" aria-label="{{ copy.experiment.description }}">{{ copy.experiment.description }}</canvas>
+    </div>
+    <div class="controls">
+      <div class="range-line">
+        <label for="density">{{ copy.experiment.density }}</label>
+        <input id="density" type="range" min="35" max="75" step="0.1" value="59.3" aria-describedby="field-help">
+        <output id="density-value" for="density"></output>
+      </div>
+      <p id="field-help">{{ copy.experiment.help }}</p>
+    </div>
+    <noscript><p>{{ copy.experiment.noScript }}</p></noscript>
+  </figure>
+</section>
+
+<section class="notes wrap section" id="notes" aria-labelledby="notes-title">
+  <div class="note-label">
+    <h2 id="notes-title">{{ copy.notesTitle }}</h2>
+    <a class="quiet-link" href="{{ copy.archiveUrl }}">{{ copy.allNotes }}</a>
+  </div>
+  <div class="note-list">
+    {% if notes and notes.length %}
+      {% for note in notes.slice(0, 3) %}
+        <article class="note-entry">
+          <time class="note-date" datetime="{{ note.date | isoDate }}">{{ note.date | dateLabel(lang) }}</time>
+          <h3><a href="{{ note.url }}">{{ note.data.title | escape }}</a></h3>
+          {% if note.data.summary %}<p>{{ note.data.summary | escape }}</p>{% endif %}
+        </article>
+      {% endfor %}
+    {% else %}
+      <p>{{ copy.noNotes }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="projects wrap section" id="projects" aria-labelledby="projects-title">
+  <div class="section-head">
+    <h2 id="projects-title">{{ copy.projectsTitle }}</h2>
+    <a class="quiet-link" href="https://github.com/Mousse23333?tab=repositories">{{ copy.allRepos }}</a>
+  </div>
+  <div class="studies">
+    {% for project in home.projects %}
+      {% set detail = project[lang] %}
+      <a class="study" href="{{ project.url }}">
+        {% if project.study %}<div class="study-art"><canvas data-study="{{ project.study }}" aria-hidden="true"></canvas></div>{% endif %}
+        <div class="study-copy">
+          <p class="medium">{{ detail.category }}</p>
+          <h3{% if detail.titleLang %} lang="{{ detail.titleLang }}"{% endif %}>{{ detail.title }}</h3>
+          <p>{{ detail.summary }}</p>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+</section>

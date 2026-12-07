@@ -1,0 +1,95 @@
+{
+  "en": {
+    "interests": [
+      "Active inference",
+      "Edge computing"
+    ],
+    "lead": "When should an agent try something new?",
+    "intro": "I keep experiments and open questions here so I can pick up where I left off. Lately I’ve been wondering what an agent can take from experience when its surroundings change.",
+    "readNotes": "Read the latest notes",
+    "experiment": {
+      "title": "Site percolation",
+      "connected": "Connected",
+      "disconnected": "Disconnected",
+      "description": "Copper squares mark open sites reachable from the top. A gold path appears when they connect all the way to the bottom.",
+      "density": "Open sites",
+      "help": "Move the slider to find the first path from top to bottom.",
+      "noScript": "Enable JavaScript to explore the grid."
+    },
+    "projectsTitle": "Projects",
+    "allRepos": "All repositories",
+    "notesTitle": "Recent notes",
+    "allNotes": "All notes",
+    "archiveUrl": "/notes/",
+    "noNotes": "I haven’t published an English note yet."
+  },
+  "zh": {
+    "interests": [
+      "主动推理",
+      "边缘计算"
+    ],
+    "lead": "什么时候值得换个做法？",
+    "intro": "我把做过的实验和没想通的问题记在这里，过一阵回来，还能接着想。最近我想知道，智能体到了陌生的环境，过去的经验还有多少用。",
+    "readNotes": "翻翻最近的手记",
+    "experiment": {
+      "title": "方格渗流实验",
+      "connected": "已贯通",
+      "disconnected": "未贯通",
+      "description": "铜色格子表示从顶部可达的开放区域。上下贯通时，一条金色路径会标出走法。",
+      "density": "开放比例",
+      "help": "拖动滑块，找出格网刚好上下贯通的那一步。",
+      "noScript": "启用 JavaScript 即可调节格网。"
+    },
+    "projectsTitle": "做过的项目",
+    "allRepos": "全部仓库",
+    "notesTitle": "最近的手记",
+    "allNotes": "全部手记",
+    "archiveUrl": "/zh/notes/",
+    "noNotes": "我还没有发布中文手记。"
+  },
+  "projects": [
+    {
+      "study": "edge",
+      "url": "https://github.com/Mousse23333/edge-video-aif-3nano",
+      "en": {
+        "category": "Edge computing",
+        "title": "Scheduling video inference",
+        "summary": "When camera streams compete for a Jetson GPU, should the controller run the detector at a lower resolution or send a frame to another device?"
+      },
+      "zh": {
+        "category": "边缘计算",
+        "title": "边缘视频推理调度",
+        "summary": "几路视频争用一块 Jetson GPU 时，控制器该降低检测分辨率，还是把下一帧交给另一台设备？"
+      }
+    },
+    {
+      "study": "inference",
+      "url": "https://github.com/Mousse23333/pymdp1.0.0_test",
+      "en": {
+        "category": "Active inference",
+        "title": "Benchmarking pymdp",
+        "summary": "I compare NumPy and JAX on an NVIDIA GB10, measuring how compilation time, batch size and the number of state factors affect runtime."
+      },
+      "zh": {
+        "category": "主动推理",
+        "title": "pymdp 性能实验",
+        "summary": "在 NVIDIA GB10 上比较 NumPy 与 JAX，看看首次编译、批量大小和状态因子的数量分别怎样影响运行时间。"
+      }
+    },
+    {
+      "study": "character",
+      "url": "https://github.com/Mousse23333/character-engine",
+      "en": {
+        "category": "3D character design",
+        "title": "Character Engine",
+        "summary": "Can a character change faces and keep the same rig? Early designs and mesh experiments explore which parts of a 3D character can be generated."
+      },
+      "zh": {
+        "category": "三维角色设计",
+        "title": "Character Engine",
+        "titleLang": "en",
+        "summary": "给角色换一副面孔，原来的骨骼还能沿用吗？我在设计草案和网格实验里试着拆分角色，看看哪些部件可以交给模型生成。"
+      }
+    }
+  ]
+}

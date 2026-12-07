@@ -1,0 +1,22 @@
+{% set english = lang == 'en' %}
+{% set notes = collections.notesEn if english else collections.notesZh %}
+<section class="archive-page wrap" aria-labelledby="archive-title">
+  <a class="note-back" href="{% if english %}/{% else %}/zh/{% endif %}">{% if english %}Home{% else %}首页{% endif %}</a>
+  <header class="archive-head">
+    <h1 id="archive-title">{% if english %}Research notes{% else %}研究手记{% endif %}</h1>
+    <a class="quiet-link" rel="nofollow" href="{{ site[lang].writeTemplate | newNoteUrl(lang) | escape }}">{{ site[lang].writeNote }}</a>
+  </header>
+  <ul class="archive-list">
+    {% for note in notes %}
+    <li>
+      <a class="archive-row" href="{{ note.url }}">
+        <time class="note-meta" datetime="{{ note.date | isoDate }}">{{ note.date | dateLabel(lang) }}</time>
+        <div class="archive-copy">
+          <h2>{{ note.data.title | escape }}</h2>
+          <p>{{ note.data.summary | escape }}</p>
+        </div>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

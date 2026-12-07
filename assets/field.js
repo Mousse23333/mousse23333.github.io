@@ -3,6 +3,10 @@
   const slider = document.getElementById('density');
   const value = document.getElementById('density-value');
   const status = document.getElementById('field-status');
+  const densityLabel = slider.labels[0].textContent.trim();
+  const percentFormat = new Intl.NumberFormat(document.documentElement.lang, {
+    style: 'percent', minimumFractionDigits: 2, maximumFractionDigits: 2,
+  });
   const context = canvas.getContext('2d');
   const columns = 39;
   const rows = 26;
@@ -72,21 +76,31 @@
     ];
   });
 
+  let lastCount;
+  let parent;
+  let spans;
+  let drawnCount;
+
   function render() {
     const count = Math.round(Number(slider.value) * size / 100);
-    const parent = flood(count);
-    const spans = parent[outlet] !== -2;
-    const percentage = (100 * count / size).toFixed(2) + '%';
-    const label = spans ? '已贯通' : '未贯通';
-    value.value = percentage;
-    if (status.textContent !== label) status.textContent = label;
-    slider.setAttribute('aria-valuetext', `开放 ${percentage}，${label}`);
+    if (lastCount !== count) {
+      lastCount = count;
+      parent = count === firstCount ? firstFlood : flood(count);
+      spans = parent[outlet] !== -2;
+      const percentage = percentFormat.format(count / size);
+      const label = spans ? status.dataset.connected : status.dataset.disconnected;
+      value.value = percentage;
+      if (status.textContent !== label) status.textContent = label;
+      slider.setAttribute('aria-valuetext', `${densityLabel} ${percentage} · ${label}`);
+    }
 
     const box = canvas.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     const width = Math.round(box.width * dpr);
     const height = Math.round(box.height * dpr);
     if (!width || !height || !context) return;
+    if (drawnCount === count && canvas.width === width && canvas.height === height) return;
+    drawnCount = count;
     if (canvas.width !== width) canvas.width = width;
     if (canvas.height !== height) canvas.height = height;
     context.fillStyle = '#0a1014';
@@ -111,5 +125,10 @@
   slider.addEventListener('input', render);
   new ResizeObserver(render).observe(canvas);
   window.addEventListener('resize', render);
-  render();
+  function watchResolution() {
+    render();
+    window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+      .addEventListener('change', watchResolution, { once: true });
+  }
+  watchResolution();
 })();
