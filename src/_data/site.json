@@ -44,5 +44,6 @@
     "archiveDescription": "Daniel 的手记，记录研究问题、实验和观察。",
     "writeNote": "写手记",
     "writeTemplate": "---\ntitle: \"手记标题\"\nsummary: \"用一句话介绍这篇手记。\"\ndate: YYYY-MM-DD\n---\n\n"
-  }
+  },
+  "practiceUrl": "https://daniel-aic-practice.j-l-company-3149.chatgpt.site/"
 }

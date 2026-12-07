@@ -54,7 +54,10 @@ nav a:hover, footer a:hover { color: var(--copper); }
 .lead { font: 500 clamp(1.22rem, 1.65vw, 1.48rem)/1.7 "Songti SC", "Noto Serif CJK SC", Georgia, serif; }
 .intro-text { margin-top: 13px; max-width: 29em; color: var(--muted); line-height: 1.95; }
 .read-link, .quiet-link { display: inline-block; line-height: 1.6; border-bottom: 1px solid #897158; transition: color .16s, border-color .16s; }
-.read-link { margin-top: 25px; padding-bottom: 3px; font-size: .94rem; color: var(--copper); }
+.read-link { padding-bottom: 3px; font-size: .94rem; color: var(--copper); }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 22px; margin-top: 22px; }
+.practice-link { display: inline-flex; min-height: 44px; align-items: center; padding: 6px 19px; border: 1px solid #8e765d; border-radius: 3px; color: var(--copper); }
+.practice-link:hover { border-color: var(--copper); background: #222827; }
 .read-link:hover, .quiet-link:hover { color: #ffe3bf; border-color: currentColor; }
 .experiment { border: 1px solid #414a4d; background: #141c21; }
 .plate-head { min-height: 48px; padding-inline: clamp(15px, 1.6vw, 24px); justify-content: space-between; }
@@ -109,7 +112,7 @@ footer div { display: flex; gap: 24px; }
   .hero h1 { font-size: clamp(4.5rem, 13.7vw, 6.4rem); margin-block: 12px 16px; }
   .intro-text { margin-top: 9px; }
   .wide-break { display: none; }
-  .read-link { margin-top: 15px; }
+  .home-actions { margin-top: 15px; }
   .studies { grid-template-columns: 1fr; gap: 29px; }
   .study-copy { margin-top: 12px; }
   .study-art canvas { aspect-ratio: 2.9; }

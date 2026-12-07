@@ -21,7 +21,8 @@
     "notesTitle": "Recent notes",
     "allNotes": "All notes",
     "archiveUrl": "/notes/",
-    "noNotes": "I haven’t published an English note yet."
+    "noNotes": "I haven’t published an English note yet.",
+    "practice": "Practice"
   },
   "zh": {
     "interests": [
@@ -45,7 +46,8 @@
     "notesTitle": "最近的手记",
     "allNotes": "全部手记",
     "archiveUrl": "/zh/notes/",
-    "noNotes": "我还没有发布中文手记。"
+    "noNotes": "我还没有发布中文手记。",
+    "practice": "做题"
   },
   "projects": [
     {
