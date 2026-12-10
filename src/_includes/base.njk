@@ -47,6 +47,7 @@
   <header class="masthead wrap">
     <a class="wordmark" href="{{ ui.home }}" aria-label="{{ ui.homeLabel }}"><img width="23" height="23" src="/assets/mark.png" alt="">{{ site.author }}</a>
     <nav aria-label="{{ ui.nav }}">
+      {% if kind == 'home' %}<a class="nav-practice" href="{{ site.practiceUrl }}" rel="noreferrer">{{ home[lang].practice }}</a>{% endif %}
       <a href="{{ ui.archive }}"{% if kind == 'archive' %} aria-current="page"{% endif %}>{{ ui.notes }}</a>
       <a href="{{ ui.home }}#projects">{{ ui.projects }}</a>
       <a class="switch-lang" href="{{ altUrl or otherUi.archive }}" hreflang="{{ otherUi.tag }}" lang="{{ otherUi.tag }}" aria-label="{{ switchLabel }}" title="{{ switchLabel }}">{{ ui.switchText }}</a>

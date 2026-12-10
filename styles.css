@@ -121,6 +121,7 @@ footer div { display: flex; gap: 24px; }
 @media (max-width: 360px) {
   .wrap { width: calc(100% - 28px); }
   nav { gap: 12px; }
+  .page-home nav { gap: 7px; font-size: .82rem; }
   .wordmark { gap: 5px; }
   .hero h1 { font-size: 4.2rem; }
 }
@@ -130,6 +131,7 @@ footer div { display: flex; gap: 24px; }
 }
 
 /* Shared navigation and reading layouts */
+.nav-practice { display: inline-flex; align-items: center; min-height: 44px; color: var(--copper); }
 .switch-lang { border: 1px solid #536065; border-radius: 3px; padding: 3px 9px; text-align: center; }
 .switch-lang:hover { border-color: var(--copper); }
 nav [aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }

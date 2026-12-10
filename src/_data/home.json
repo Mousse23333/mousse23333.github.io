@@ -22,7 +22,8 @@
     "allNotes": "All notes",
     "archiveUrl": "/notes/",
     "noNotes": "I haven’t published an English note yet.",
-    "practice": "Practice"
+    "practice": "Practice",
+    "practiceTitle": "AIC exam practice"
   },
   "zh": {
     "interests": [
@@ -47,7 +48,8 @@
     "allNotes": "全部手记",
     "archiveUrl": "/zh/notes/",
     "noNotes": "我还没有发布中文手记。",
-    "practice": "做题"
+    "practice": "做题",
+    "practiceTitle": "AIC 考前刷题"
   },
   "projects": [
     {
