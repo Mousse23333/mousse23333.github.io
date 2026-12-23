@@ -1,7 +1,7 @@
 'use strict';
 // The public site serves static ciphertext. Only the browser sees the password,
 // the decrypted application and any documents selected inside the workspace.
-const release = {"salt":"V+mn0gNuYoiYTjc+AcT7KA==","nonce":"n+aH5gq1XFnRTEoF","wrapped":"jvhLXc3khrbn11tymt6A/EZwEtTWALMix7qI5cCGAjqwfUzXQiywQ9kVZw1tEKDZ","iv":"7+KG9wHCy3PD8zzr","files":["17bc10b67b65-0.bin","17bc10b67b65-1.bin","17bc10b67b65-2.bin","17bc10b67b65-3.bin"]};
+const release = {"salt":"r41telknhRwU2htpP9rSpw==","nonce":"V3JMPFIuLbhPT8tY","wrapped":"awL0+USGfG1kIRU635rBBWgb3963lRv7VDyfQs7rC/GQnfLabB2XYxP6erxhMgLe","iv":"Dse1qNZHifFp+tyx","files":["613c03f127fa-0.bin","613c03f127fa-1.bin","613c03f127fa-2.bin","613c03f127fa-3.bin"]};
 const form = document.querySelector('#unlock-form');
 const input = document.querySelector('#password');
 const statusLine = document.querySelector('#status');
