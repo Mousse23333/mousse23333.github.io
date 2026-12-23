@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-p7O/sFraWLU38BYI6LlAtFWVqj70hzs6EYD7Af1hl1w=' 'wasm-unsafe-eval'; connect-src 'self'; style-src 'self' 'unsafe-inline'; frame-src blob:; worker-src blob:; img-src blob: data:; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <link rel="icon" href="data:,">
+  <title>Instructor access · Exam Grader</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./unlock-9218e131270d.js" integrity="sha256-OIMkUbeAsutKjD2/kcdZ7ZdOl+ovEYzUbn7hqVhvLnk=" defer></script>
+</head>
+<body>
+  <main>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 280 150" fill="none">
+        <rect x="76" y="23" width="100" height="128" rx="8" fill="#b9ded5" stroke="#90c6bb" transform="rotate(-12 126 87)"/>
+        <g transform="rotate(6 140 86)">
+          <rect x="87" y="16" width="106" height="140" rx="8" fill="white" stroke="#b3d3cc"/>
+          <rect x="99" y="31" width="48" height="6" rx="3" fill="#183c52"/>
+          <path d="M101 46h72m-72 22h45m-45 21h45m-45 21h45" stroke="#ccdde6" stroke-width="4" stroke-linecap="round"/>
+          <path d="M159 62h11v11h-11zm0 21h11v11h-11z" stroke="#7696a7" stroke-width="1.5"/>
+        </g>
+        <path d="M164 95V81a17 17 0 0 1 34 0v14" stroke="#153c50" stroke-width="7"/>
+        <rect x="151" y="89" width="60" height="46" rx="8" fill="#08786d"/>
+        <circle cx="181" cy="109" r="5" fill="white"/>
+        <path d="M181 111v8" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <section>
+      <p class="eyebrow">Invited instructors only</p>
+      <h1>Exam Grader</h1>
+      <p id="status" role="status" aria-atomic="true">Enter the password from your invitation.</p>
+      <form id="unlock-form" method="dialog">
+        <label for="password">Password</label>
+        <input id="password" type="password" required autocomplete="current-password" aria-describedby="status">
+        <button id="unlock" type="submit">Unlock workspace</button>
+        <progress id="progress" aria-label="Unlocking workspace" hidden></progress>
+      </form>
+      <noscript>Enable JavaScript to unlock this workspace.</noscript>
+      <footer>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="14" rx="2"/>
+          <path d="M12 18v3m-4 0h8M8 11l3 3 5-6"/>
+        </svg>
+        <p>Your browser processes scans and grades locally. Exam files stay on this device.</p>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>

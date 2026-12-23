@@ -11,6 +11,7 @@ export default function (config) {
     return `https://github.com/Mousse23333/mousse23333.github.io/new/main/src/notes/${lang}?${query}`;
   });
   config.addPassthroughCopy("assets");
+  config.addPassthroughCopy("exam-grader");
   config.addPassthroughCopy("styles.css");
   config.addFilter("dateLabel", (date, lang) => dateFormat[lang].format(date));
   config.addFilter("isoDate", date => date.toISOString().slice(0, 10));
